@@ -18,7 +18,7 @@ Topic Allocation: **A11 - Spring Boot: Building a Complete REST Application**
 - **GitHub Repository (`74378`):** `https://github.com/vistula-team-project-74378/presentation-spring-boot-rest`
 - **GitHub Repository (`72564`):** `https://github.com/vistula-team-project-72564/presentation-spring-boot-rest`
 - **Editable PowerPoint (`.pptx`):** `https://github.com/vistula-team-project-74378/presentation-spring-boot-rest/blob/main/presentation.pptx`
-- **YouTube Recording (120+ min):** `[PASTE_UNLISTED_YOUTUBE_URL_HERE]`
+- **YouTube Recording (120+ min):** `https://youtu.be/NB5dtG1oqiw`
 
 ## Learning Objectives
 
