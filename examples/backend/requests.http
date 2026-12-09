@@ -1,0 +1,72 @@
+### Application metadata
+GET http://localhost:8080/api/info
+Accept: application/json
+
+### List all customers
+GET http://localhost:8080/api/customers
+Accept: application/json
+
+### Filter customers by name
+GET http://localhost:8080/api/customers?name=Anna
+Accept: application/json
+
+### Create a new customer (201 Created)
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "Klara",
+  "lastName": "Lis",
+  "email": "klara.lis@example.com"
+}
+
+### Update customer 1 (200 OK)
+PUT http://localhost:8080/api/customers/1
+Content-Type: application/json
+
+{
+  "firstName": "Anna",
+  "lastName": "Kowalska",
+  "email": "anna.kowalska@example.com"
+}
+
+### List all orders
+GET http://localhost:8080/api/orders
+Accept: application/json
+
+### Filter orders by customer and status
+GET http://localhost:8080/api/orders?customerId=1&status=PAID
+Accept: application/json
+
+### Place a new order (201 Created)
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{
+  "customerId": 1,
+  "productName": "Mechanical Keyboard",
+  "quantity": 1,
+  "unitPrice": 320.00
+}
+
+### Update order status (200 OK)
+PATCH http://localhost:8080/api/orders/1/status
+Content-Type: application/json
+
+{
+  "status": "SHIPPED"
+}
+
+### Trigger validation error (400 Bad Request)
+POST http://localhost:8080/api/customers
+Content-Type: application/json
+
+{
+  "firstName": "",
+  "lastName": "",
+  "email": "bad-email"
+}
+
+### Trigger not-found error (404 Not Found)
+GET http://localhost:8080/api/customers/9999
+Accept: application/json

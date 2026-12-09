@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders &amp; Customers REST Console | Topic A11</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div>
+                <p class="eyebrow" id="meta-badge">Topic A11 | Team 74378 &amp; 72564</p>
+                <h1>Orders &amp; Customers Console</h1>
+                <p class="subtitle">Spring Boot 3.5 REST API demo backed by Flyway migrations and relational SQL.</p>
+            </div>
+            <nav class="header-nav" aria-label="API documentation links">
+                <a class="nav-link" href="/swagger-ui.html" target="_blank" rel="noopener">Swagger UI</a>
+                <a class="nav-link" href="/api/info" target="_blank" rel="noopener">/api/info JSON</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="metrics-strip" aria-label="Live API metrics">
+            <article class="metric-card">
+                <span class="metric-label">Customers</span>
+                <strong class="metric-value" id="metric-customers">0</strong>
+            </article>
+            <article class="metric-card">
+                <span class="metric-label">Orders Shown</span>
+                <strong class="metric-value" id="metric-orders">0</strong>
+            </article>
+            <article class="metric-card">
+                <span class="metric-label">Visible Order Value</span>
+                <strong class="metric-value" id="metric-revenue">0.00 PLN</strong>
+            </article>
+            <article class="metric-card metric-trace">
+                <span class="metric-label">Last HTTP Call</span>
+                <code class="trace-readout" id="http-trace">Waiting for request...</code>
+            </article>
+        </section>
+
+        <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+        <div class="workbench-grid">
+            <section class="panel" aria-labelledby="customers-heading">
+                <div class="panel-head">
+                    <h2 id="customers-heading">Customers</h2>
+                    <span class="endpoint-tag">GET /api/customers</span>
+                </div>
+
+                <form id="customer-form" class="entity-form" novalidate>
+                    <input type="hidden" id="customer-id">
+                    <div class="form-row">
+                        <label for="customer-first-name">First name</label>
+                        <input id="customer-first-name" type="text" required maxlength="80" placeholder="Anna">
+                    </div>
+                    <div class="form-row">
+                        <label for="customer-last-name">Last name</label>
+                        <input id="customer-last-name" type="text" required maxlength="80" placeholder="Kowalska">
+                    </div>
+                    <div class="form-row">
+                        <label for="customer-email">Email address</label>
+                        <input id="customer-email" type="email" required maxlength="150" placeholder="anna@example.com">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="customer-submit">Add Customer</button>
+                        <button type="button" class="btn btn-ghost" id="customer-cancel" hidden>Cancel Edit</button>
+                    </div>
+                </form>
+
+                <div class="filter-bar">
+                    <label class="sr-only" for="customer-search">Filter customers by name</label>
+                    <input id="customer-search" type="search" placeholder="Filter by first or last name...">
+                    <button type="button" class="btn btn-secondary" id="customer-search-btn">Search</button>
+                    <button type="button" class="btn btn-ghost" id="customer-reset-btn">Reset</button>
+                </div>
+
+                <div id="customers-list" class="record-list" aria-live="polite">
+                    <p class="empty-state">Loading customers...</p>
+                </div>
+            </section>
+
+            <section class="panel" aria-labelledby="orders-heading">
+                <div class="panel-head">
+                    <h2 id="orders-heading">Customer Orders</h2>
+                    <span class="endpoint-tag">GET /api/orders</span>
+                </div>
+
+                <form id="order-form" class="entity-form" novalidate>
+                    <div class="form-row">
+                        <label for="order-customer-select">Customer</label>
+                        <select id="order-customer-select" required></select>
+                    </div>
+                    <div class="form-row">
+                        <label for="order-product">Product name</label>
+                        <input id="order-product" type="text" required maxlength="150" placeholder="USB-C Docking Hub">
+                    </div>
+                    <div class="form-row-split">
+                        <div class="form-row">
+                            <label for="order-quantity">Quantity</label>
+                            <input id="order-quantity" type="number" min="1" value="1" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="order-price">Unit price (PLN)</label>
+                            <input id="order-price" type="number" min="0" step="0.01" value="99.00" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="order-submit">Place Order</button>
+                    </div>
+                </form>
+
+                <div class="filter-bar">
+                    <label class="sr-only" for="order-filter-customer">Filter orders by customer</label>
+                    <select id="order-filter-customer">
+                        <option value="">All customers</option>
+                    </select>
+                    <label class="sr-only" for="order-filter-status">Filter orders by status</label>
+                    <select id="order-filter-status">
+                        <option value="">All statuses</option>
+                        <option value="PENDING">PENDING</option>
+                        <option value="PAID">PAID</option>
+                        <option value="SHIPPED">SHIPPED</option>
+                        <option value="CANCELLED">CANCELLED</option>
+                    </select>
+                    <button type="button" class="btn btn-secondary" id="order-filter-btn">Apply</button>
+                </div>
+
+                <div id="orders-list" class="record-list" aria-live="polite">
+                    <p class="empty-state">Loading orders...</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <span>Vistula University | Team Project IT | Topic A11</span>
+            <span>Students: 74378 &amp; 72564</span>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
